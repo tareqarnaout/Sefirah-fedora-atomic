@@ -105,6 +105,12 @@ public static class IconUtils
     /// Deletes an app icon file from the AppIcons folder
     /// </summary>
     /// <param name="appPackage">Package name of the app</param>
+    public static void SetScrcpyWindowIcon(string packageName)
+    {
+        var iconPath = GetAppIconFilePath(packageName);
+        Environment.SetEnvironmentVariable("SCRCPY_ICON_PATH", iconPath);
+    }
+
     public static void DeleteAppIcon(string appPackage)
     {
         try
