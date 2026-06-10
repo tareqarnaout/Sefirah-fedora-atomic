@@ -9,7 +9,7 @@
 </p>
 
 
-**Sefirah** is designed to enhance your workflow by enabling seamless clipboard and notification sharing between your Windows PC and Android device. It's an alternative to existing solutions, tailored for users who want a straightforward and efficient way to keep their devices in sync.
+**Sefirah** is designed to enhance your workflow by enabling seamless clipboard and notification sharing between your PC and Android device. It's an alternative to existing solutions, tailored for users who want a straightforward and efficient way to keep their devices in sync. Now available on Fedora Linux via Flatpak.
 
 ## Features
 
@@ -43,6 +43,38 @@ adb shell appops set com.castle.sefirah RECEIVE_SENSITIVE_NOTIFICATIONS allow
   </a>
 </p>
 
+### Linux App (Flatpak)
+
+Available on Fedora Linux and other distributions. Build and install from source:
+
+#### Prerequisites
+
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [flatpak-builder](https://docs.flatpak.org/en/latest/flatpak-builder.html)
+
+#### Build & Install
+
+```sh
+git clone https://github.com/shrimqy/Sefirah.git
+cd Sefirah
+
+# Build the Flatpak
+flatpak-builder build-dir dist/com.castle.sefirah.yaml --force-clean --install --user
+```
+
+Or run directly without Flatpak:
+
+```sh
+dotnet publish src/Sefirah/Sefirah.csproj \
+  -f net9.0-desktop \
+  -r linux-x64 \
+  -c Release \
+  -p:Platform=x64 \
+  --self-contained true
+
+./src/Sefirah/bin/x64/Release/net9.0-desktop/linux-x64/publish/Sefirah
+```
+
 ### Android App
 
 [<img alt="Get it on Google Play" height="80" src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png">](https://play.google.com/store/apps/details?id=com.castle.sefirah)
@@ -52,11 +84,11 @@ adb shell appops set com.castle.sefirah RECEIVE_SENSITIVE_NOTIFICATIONS allow
 
 1. **Setting Up**:
     - On the Android device, allow the necessary permissions on the onboarding page. (**Note:** Allow restricted settings from App Info after attempting to grant notification access or accessibility permission, as Android blocks side-loaded apps from requesting sensitive permissions.)
-    - Ensure both your Android device and Windows PC are connected to the same network.
-    - Launch the app on your Windows PC and wait for the devices to show up on both.
+    - Ensure both your Android device and PC (Windows or Linux) are connected to the same network.
+    - Launch the app on your PC and wait for the devices to show up on both.
     - Initiate the connection on your Android device using either manual connect or auto connect. Manual connect is faster, while auto connect takes a bit more time to determine which IP address works for you.
-    - Once the connection is initiated, Windows will receive a pop-up to accept or decline the connection. Ensure that the keys match on both devices.
-    - After the authentication is done, you should be navigated to the home screens on both devices, wait a bit for the notifications on Windows to load up for the first time.
+    - Once the connection is initiated, your PC will receive a pop-up to accept or decline the connection. Ensure that the keys match on both devices.
+    - After the authentication is done, you should be navigated to the home screens on both devices, wait a bit for the notifications on your PC to load up for the first time.
 
     **Note:** If the devices can't connect even though both discover each other, make sure to check your firewall settings and these ports are open; 5149 to 5169. 
 
@@ -65,7 +97,7 @@ adb shell appops set com.castle.sefirah RECEIVE_SENSITIVE_NOTIFICATIONS allow
     - To automatically share the clipboard, enable the corresponding preference in the settings (accessibility permission is required). **Note:** This method may not work in every scenario.
     - To manually share the clipboard, there are two primary methods: using the persistent device status notification or the share sheet.
 3. **File Transfer**:
-    - Use the share sheet on your Android or Windows device and select the app to share files between the devices.
+    - Use the share sheet on your Android or PC and select the app to share files between the devices.
 4. **Android Storage**:
     - You would need Android 11 or higher
     - Enable storage access permission in Android app's settings and the desktop app will create a link to the Android storage in the File Explorer.
